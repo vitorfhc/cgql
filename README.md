@@ -161,6 +161,18 @@ done < findings.csv
 cgql automate tasks -o json | jq '.[] | {id, paused, session: .entry.session.name}'
 ```
 
+## Claude Code Skill
+
+cgql includes a [Claude Code](https://claude.com/claude-code) skill that lets Claude operate Caido on your behalf — listing requests, creating findings, managing replay/automate sessions, and more.
+
+### Install
+
+```bash
+cp -r skill/ ~/.claude/skills/Cgql
+```
+
+Once installed, Claude Code will automatically use the skill when you mention cgql, Caido requests, findings, replay, automate, or fuzzing. It runs `cgql auth test` before every operation and prompts you for credentials if needed.
+
 ## Documentation
 
 See the [docs/](docs/) directory for detailed documentation on every command and parameter.
